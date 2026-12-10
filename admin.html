@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إدارة ابتكار</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060806'/%3E%3Cpath d='M32 12l4.6 11.4L48 28l-11.4 4.6L32 44l-4.6-11.4L16 28l11.4-4.6z' fill='%232ee66b'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050705;--panel:#0b120d;--panel2:#0f1a12;--green:#2ee66b;--green2:#1fbf5a;
+--ink:#eaf7ee;--muted:#8fa89a;--line:rgba(46,230,107,.16);--line2:rgba(255,255,255,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;line-height:1.7}
+a{color:var(--green);text-decoration:none}
+.wrap{width:min(1080px,94vw);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,5,.95);border-bottom:1px solid var(--line2);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:#070c08;border:1px solid var(--line);display:grid;place-items:center}
+.brand b{font-size:18px;font-weight:900}
+.brand small{display:block;font-size:8.5px;letter-spacing:2.5px;color:var(--green);margin-top:-5px}
+.nav .spacer{margin-inline-start:auto}
+.tabs{display:flex;gap:6px;padding:14px 0;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:#cfe0d6;font-family:inherit;
+font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:11px;cursor:pointer}
+.tabs button.on{background:rgba(46,230,107,.14);border-color:var(--line);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;font-family:inherit;
+font-weight:800;font-size:13.5px;padding:11px 17px;border-radius:12px;transition:.2s}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green2));color:#03150b}
+.btn-ghost{background:rgba(255,255,255,.05);color:#e8f5ec;border:1px solid var(--line2)}
+.btn-red{background:rgba(255,80,80,.14);color:#ff9b9b;border:1px solid rgba(255,80,80,.3)}
+.btn-sm{padding:8px 13px;font-size:12.5px;border-radius:10px}
+.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:16px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px;font-weight:700}
+input,textarea,select{width:100%;background:#0a110c;border:1px solid var(--line2);border-radius:11px;padding:11px 13px;
+color:#eaf7ee;font-family:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.muted{color:var(--muted);font-size:12.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px;margin:10px 0}
+.kv span:nth-child(odd){color:var(--muted)}
+.badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line2)}
+.badge.new{background:rgba(46,230,107,.12);color:var(--green);border-color:var(--line)}
+.badge.ok{background:rgba(46,230,107,.2);color:#bff7d2;border-color:var(--line)}
+.badge.wait{background:rgba(255,196,0,.12);color:#ffd766;border-color:rgba(255,196,0,.3)}
+.badge.done{background:rgba(120,160,255,.12);color:#a9c2ff;border-color:rgba(120,160,255,.3)}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.card-head h3{margin:0;flex:1;min-width:140px}
+.code-box{background:#0a110c;border:1px dashed var(--line);border-radius:11px;padding:11px 13px;font-size:12.5px;
+direction:ltr;text-align:left;word-break:break-all;color:var(--green);margin:8px 0}
+.gate{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,rgba(46,230,107,.12),transparent 60%),#050705;z-index:50;padding:20px}
+.gate .box{width:min(400px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.gate h1{font-size:20px;margin:0 0 6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#03150b;
+font-weight:800;font-size:13px;padding:11px 18px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+.timer{font-weight:800;color:#ffd766}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="box">
+    <div style="font-size:26px;margin-bottom:6px">✦</div>
+    <h1>لوحة إدارة ابتكار</h1>
+    <p class="muted" style="margin:0 0 16px">ادخل كلمة السر عشان تشوف الطلبات</p>
+    <input id="pwInput" type="password" placeholder="كلمة السر" style="text-align:center">
+    <button class="btn btn-green" id="pwBtn" style="width:100%;margin-top:12px">دخول</button>
+    <p class="muted" id="pwMsg" style="margin:10px 0 0;color:#ff9b9b"></p>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 64 64" width="20" height="20"><path d="M32 8l5.6 13.9L51.5 27 37.6 32.6 32 46.5 26.4 32.6 12.5 27l13.9-5.1z" fill="#2ee66b"/></svg></span>
+      <span><b>ابتكار</b><small>ADMIN</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">فتح الموقع</a>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="on" data-tab="orders">الطلبات <span id="cntOrders">(0)</span></button>
+    <button data-tab="deliver">استلام AI</button>
+    <button data-tab="settings">الإعدادات</button>
+  </div>
+
+  <!-- ORDERS -->
+  <div id="tab-orders">
+    <div class="card">
+      <h3>إضافة طلب</h3>
+      <p class="muted" style="margin:0 0 6px">الصق كود الطلب، أو نص رسالة الواتساب اللي وصلك كاملة، وهيتقرأ لوحده.</p>
+      <textarea id="importBox" placeholder="مثال: كود الطلب: eyJ0eXBlIjoi2KzYp9ix2Kkg..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-green" id="importBtn">إضافة الطلب</button>
+        <button class="btn btn-ghost" id="manualBtn">طلب يدوي</button>
+      </div>
+      <p class="muted" id="importMsg" style="margin:8px 0 0"></p>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+
+  <!-- DELIVER -->
+  <div id="tab-deliver" class="hide">
+    <div class="card">
+      <h3>استلام الويب سايت</h3>
+      <p class="muted" style="margin:0">هنا بتسلّم الشغل اللي وافقت عليه من العميل: تحط لينك الموقع، وتطلع كود التسليم، وتبعت الكود للعميل.</p>
+      <p class="muted" style="margin:6px 0 0">الميعاد المتوقع للتسليم بعد الموافقة: <b style="color:#2ee66b">3 ساعات</b>.</p>
+    </div>
+    <div id="deliverList"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="tab-settings" class="hide">
+    <div class="card">
+      <h3>كلمة السر</h3>
+      <div class="row">
+        <div><label>كلمة السر الجديدة</label><input id="newPw" type="password" placeholder="اكتب كلمة سر جديدة"></div>
+        <div><label>تأكيدها</label><input id="newPw2" type="password" placeholder="أعد كتابتها"></div>
+      </div>
+      <button class="btn btn-green" id="savePwBtn" style="margin-top:12px">حفظ</button>
+      <p class="muted" id="pwSaveMsg" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card">
+      <h3>أرقام التواصل</h3>
+      <div class="row">
+        <div><label>رقم واتساب الطلبات</label><input id="waNum" placeholder="201067763081" style="direction:ltr;text-align:left"></div>
+        <div><label>رقم فودافون كاش</label><input id="vfNum" placeholder="01067763081" style="direction:ltr;text-align:left"></div>
+      </div>
+      <button class="btn btn-green" id="saveNumsBtn" style="margin-top:12px">حفظ</button>
+      <p class="muted" style="margin:8px 0 0">الأرقام دي بتظهر في الموقع وفي رسايل التسليم. (لتغييرها في الموقع نفسه قوللي وأنا أعدّلها.)</p>
+    </div>
+    <div class="card">
+      <h3>نسخة احتياطية</h3>
+      <p class="muted" style="margin:0 0 10px">الطلبات محفوظة على الجهاز اللي بتفتح منه اللوحة. خد نسخة احتياطية عشان تنقلها لجهاز تاني.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="exportBtn">تنزيل نسخة</button>
+        <button class="btn btn-ghost" id="importFileBtn">استرجاع نسخة</button>
+        <input type="file" id="importFile" accept=".json" class="hide">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULT_PW = "ibtikar2026";
+  var KEY = "ibtikar_admin_v1";
+  var DB = {pw: DEFAULT_PW, orders: [], settings: {wa:"201067763081", vf:"01067763081"}};
+
+  /* ---------- store (Google Sheet via Apps Script) ---------- */
+  var STORE_URL = "https://script.google.com/macros/s/AKfycbwBERILZzSG48nakkKn4PGxRfFsKhRl2I5_84UG3gseMbzXsx_PBiji7dVkR13vqSUORg/exec";
+  var ADMIN_TOKEN = "ibadm5e8b4d70c6a1";
+
+  function storeUrl(qs){ return STORE_URL + "?token=" + ADMIN_TOKEN + "&" + qs; }
+  function storeList(cb){
+    fetch(storeUrl("action=list"), {mode:"cors"}).then(function(r){ return r.json(); }).then(function(j){
+      cb(j && j.ok ? j.orders : null);
+    }).catch(function(){ cb(null); });
+  }
+  function storeAdd(data, cb){
+    var u = STORE_URL + "?action=add&token=ibadd7f3c91a2&data=" + encodeURIComponent(JSON.stringify(data));
+    fetch(u, {mode:"cors"}).then(function(r){ return r.json(); }).then(function(j){ cb(j && j.ok ? j.id : null); }).catch(function(){ cb(null); });
+  }
+  function storeUpdate(o, patch){
+    if(!o || !o.sid) return;
+    var u = storeUrl("action=update&data=" + encodeURIComponent(JSON.stringify({id: o.sid, patch: patch})));
+    fetch(u, {mode:"cors"}).catch(function(){});
+  }
+  function fromRow(r){
+    return {
+      id: r.id, sid: r.id, code: "", status: r.status || "new",
+      data: {name:r.name||"", who:r.who||"", type:r.type||"", field:r.field||"", colors:r.colors||"",
+             look:r.look||"", pages:r.pages||"", numbers:r.numbers||"", links:r.links||"", loc:r.loc||"", notes:r.notes||""},
+      created: r.ts || "", clientName: r.name || "",
+      approvedAt: (typeof r.approvedAt === "number" ? r.approvedAt : (r.approvedAt ? Date.parse(r.approvedAt) : null)),
+      deliveredAt: r.deliveredAt || null, link: r.link || "", user: r.user || "", pass: r.pass || ""
+    };
+  }
+  function hydrate(){
+    storeList(function(rows){
+      if(rows === null) return;
+      var local = DB.orders.filter(function(o){ return !o.sid; });
+      DB.orders = rows.map(fromRow).concat(local);
+      save(); render();
+      var n = $("#syncMsg");
+      if(n){ n.textContent = "متزامن ✓ (" + rows.length + " طلب)"; setTimeout(function(){ n.textContent = ""; }, 2500); }
+    });
+  }
+
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){ var d = JSON.parse(raw); DB.pw = d.pw || DEFAULT_PW; DB.orders = d.orders || []; DB.settings = d.settings || DB.settings; }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){} }
+  var toastEl = $("#toast"), tT;
+  function toast(m){ toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tT); tT = setTimeout(function(){toastEl.classList.remove("show");},2000); }
+  function copy(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){toast("تم النسخ");},function(){}); }
+    else{ var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");toast("تم النسخ");}catch(e){} document.body.removeChild(ta); }
+  }
+  function b64e(obj){
+    var bytes = new TextEncoder().encode(JSON.stringify(obj)), bin="";
+    for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function b64d(str){
+    try{
+      var s = String(str).replace(/-/g,"+").replace(/_/g,"/");
+      while(s.length%4) s += "=";
+      var bin = atob(s), bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return null; }
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+  function nowStr(){ return new Date().toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"}); }
+
+  load();
+
+  /* ---------- gate ---------- */
+  var gate = $("#gate");
+  function unlock(){ gate.classList.add("hide"); render(); hydrate(); }
+  $("#pwBtn").addEventListener("click", function(){
+    var v = $("#pwInput").value;
+    if(v === DB.pw){ unlock(); } else { $("#pwMsg").textContent = "كلمة السر مش صح"; }
+  });
+  $("#pwInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#pwBtn").click(); });
+  $("#logoutBtn").addEventListener("click", function(){ gate.classList.remove("hide"); $("#pwInput").value=""; $("#pwMsg").textContent=""; });
+
+  /* ---------- tabs ---------- */
+  $$(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$(".tabs button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      ["orders","deliver","settings"].forEach(function(t){
+        $("#tab-"+t).classList.toggle("hide", t !== b.getAttribute("data-tab"));
+      });
+    });
+  });
+
+  /* ---------- orders ---------- */
+  function findOrder(id){ return DB.orders.filter(function(o){ return o.id === id; })[0]; }
+
+  function addOrderFromText(txt){
+    var code = null;
+    var m = txt.match(/كود الطلب\s*:?\s*([A-Za-z0-9_-]{8,})/);
+    if(m) code = m[1];
+    if(!code){
+      var m2 = txt.trim().match(/^[A-Za-z0-9_-]{8,}$/);
+      if(m2) code = m2[0];
+    }
+    if(!code){ return {ok:false, msg:"مفيش كود طلب في النص. الصق الكود اللي في آخر الرسالة."}; }
+    var data = b64d(code);
+    if(!data){ return {ok:false, msg:"الكود مش مقروء. تأكد إنك نسخته كامل."}; }
+    var exists = DB.orders.filter(function(o){ return o.code === code; })[0];
+    if(exists){ return {ok:false, msg:"الطلب ده مضاف قبل كده."}; }
+    DB.orders.unshift({
+      id: "o" + Date.now(),
+      code: code,
+      data: data,
+      status: "new",
+      created: nowStr(),
+      approvedAt: null,
+      deliveredAt: null,
+      link: "",
+      user: "",
+      pass: ""
+    });
+    save();
+    return {ok:true};
+  }
+
+  $("#importBtn").addEventListener("click", function(){
+    var v = $("#importBox").value;
+    if(!v.trim()){ $("#importMsg").textContent = "الصق الكود الأول."; return; }
+    var r = addOrderFromText(v);
+    $("#importMsg").textContent = r.ok ? "تم إضافة الطلب ✓" : r.msg;
+    if(r.ok){
+      $("#importBox").value = "";
+      var o = DB.orders[0];
+      if(o && !o.sid){ storeAdd(o.data, function(id){ if(id){ o.sid = id; save(); } }); }
+      render();
+    }
+  });
+  $("#manualBtn").addEventListener("click", function(){
+    var name = prompt("اسم النشاط أو العميل:");
+    if(!name) return;
+    var phone = prompt("رقم التواصل:") || "";
+    var type = prompt("نوع المشروع (موقع / متجر / حجز ...):") || "موقع";
+    var o = {id:"o"+Date.now(), code:"", data:{name:name, who:phone, type:type, field:"", colors:"", look:"", pages:"", numbers:phone, links:"", loc:"", notes:""}, status:"new", created:nowStr(), approvedAt:null, deliveredAt:null, link:"", user:"", pass:""};
+    DB.orders.unshift(o); save(); render(); toast("تم إضافة طلب يدوي");
+    storeAdd(o.data, function(id){ if(id){ o.sid = id; save(); } });
+  });
+
+  function renderOrders(){
+    var box = $("#ordersList");
+    $("#cntOrders").textContent = "(" + DB.orders.length + ")";
+    if(!DB.orders.length){ box.innerHTML = '<div class="card"><p class="muted" style="margin:0">مفيش طلبات لسه. الطلبات بتوصل على واتساب، والصق كود الطلب هنا عشان تظهر في اللوحة.</p></div>'; return; }
+    box.innerHTML = DB.orders.map(function(o){
+      var d = o.data || {};
+      var badge = o.status === "new" ? '<span class="badge new">جديد</span>' :
+                  o.status === "approved" ? '<span class="badge wait">تمت الموافقة</span>' :
+                  '<span class="badge done">تم التسليم</span>';
+      return '<div class="card">' +
+        '<div class="card-head"><h3>' + esc(d.name || "طلب") + '</h3>' + badge +
+        '<span class="muted">' + esc(o.created) + '</span></div>' +
+        '<div class="kv">' +
+        '<span>نوع المشروع</span><span>' + esc(d.type) + '</span>' +
+        '<span>المجال</span><span>' + esc(d.field) + '</span>' +
+        '<span>الألوان</span><span>' + esc(d.colors) + '</span>' +
+        '<span>الشكل</span><span>' + esc(d.look) + '</span>' +
+        '<span>الصفحات</span><span>' + esc(d.pages) + '</span>' +
+        '<span>الأرقام</span><span dir="ltr">' + esc(d.numbers) + '</span>' +
+        '<span>اللينكات</span><span dir="ltr" style="word-break:break-all">' + esc(d.links) + '</span>' +
+        '<span>اللوكيشن</span><span>' + esc(d.loc) + '</span>' +
+        '<span>تفاصيل</span><span>' + esc(d.notes) + '</span>' +
+        '<span>التواصل</span><span dir="ltr">' + esc(d.who) + '</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        (o.status === "new" ? '<button class="btn btn-green btn-sm" data-approve="' + o.id + '">موافقة على الشغل</button>' : '') +
+        (o.status === "approved" ? '<button class="btn btn-ghost btn-sm" data-goto="' + o.id + '">روح للتسليم ←</button>' : '') +
+        (d.who ? '<button class="btn btn-ghost btn-sm" data-copy="' + esc(d.who) + '">نسخ رقم العميل</button>' : '') +
+        '<button class="btn btn-red btn-sm" data-del="' + o.id + '">حذف</button>' +
+        '</div></div>';
+    }).join("");
+    $$("[data-approve]").forEach(function(b){ b.addEventListener("click", function(){
+      var o = findOrder(b.getAttribute("data-approve"));
+      if(!o) return;
+      o.status = "approved"; o.approvedAt = Date.now(); save();
+      storeUpdate(o, {status:"approved", approvedAt: o.approvedAt});
+      render(); toast("تمت الموافقة، الطلب راح لاستلام AI");
+    });});
+    $$("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){
+      $$(".tabs button")[1].click(); window.scrollTo({top:0,behavior:"smooth"});
+    });});
+    $$("[data-del]").forEach(function(b){ b.addEventListener("click", function(){
+      if(!confirm("تحذف الطلب؟")) return;
+      DB.orders = DB.orders.filter(function(o){ return o.id !== b.getAttribute("data-del"); });
+      save(); render();
+    });});
+    $$("[data-copy]").forEach(function(b){ b.addEventListener("click", function(){ copy(b.getAttribute("data-copy")); }); });
+  }
+
+  /* ---------- delivery ---------- */
+  function genPass(){
+    var chars = "abcdefghjkmnpqrstuvwxyz23456789", s = "";
+    for(var i=0;i<6;i++) s += chars[Math.floor(Math.random()*chars.length)];
+    return s;
+  }
+  function baseUrl(){
+    var u = location.href.split("#")[0].split("?")[0];
+    return u.replace(/admin\.html$/, "");
+  }
+  function renderDeliver(){
+    var box = $("#deliverList");
+    var list = DB.orders.filter(function(o){ return o.status === "approved" || o.status === "delivered"; });
+    if(!list.length){ box.innerHTML = '<div class="card"><p class="muted" style="margin:0">مفيش شغل متوافق عليه لسه. وافق على طلب من تبويب الطلبات الأول.</p></div>'; return; }
+    box.innerHTML = list.map(function(o){
+      var d = o.data || {};
+      var code = o.deliveryCode || "";
+      var personal = code ? (baseUrl() + "#d=" + code) : "";
+      var elapsed = o.approvedAt ? Math.floor((Date.now() - o.approvedAt)/60000) : 0;
+      var remain = Math.max(0, 180 - elapsed);
+      var timerTxt = o.status === "delivered" ? "تم التسليم " + esc(o.deliveredAt || "") :
+        (remain > 0 ? "باقي <span class=\"timer\">" + Math.floor(remain/60) + " س " + (remain%60) + " د</span> على ميعاد التسليم" : '<span class="timer">الوقت خلص — ابعت اللينك للعميل</span>');
+      return '<div class="card">' +
+        '<div class="card-head"><h3>' + esc(d.name || "عميل") + '</h3>' +
+        '<span class="badge ok">استلام الويب سايت</span>' +
+        '<span class="muted">' + timerTxt + '</span></div>' +
+        '<div class="row">' +
+        '<div><label>اسم العميل</label><input data-f="name" data-id="' + o.id + '" value="' + esc(o.clientName || d.name || "") + '"></div>' +
+        '<div><label>لينك الموقع</label><input data-f="link" data-id="' + o.id + '" dir="ltr" style="text-align:left" value="' + esc(o.link || "") + '" placeholder="https://..."></div>' +
+        '</div>' +
+        '<div class="row">' +
+        '<div><label>اسم المستخدم</label><input data-f="user" data-id="' + o.id + '" dir="ltr" style="text-align:left" value="' + esc(o.user || "") + '" placeholder="client"></div>' +
+        '<div><label>الباسورد</label><input data-f="pass" data-id="' + o.id + '" dir="ltr" style="text-align:left" value="' + esc(o.pass || "") + '" placeholder="123456"></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">' +
+        '<button class="btn btn-ghost btn-sm" data-genpass="' + o.id + '">باسورد عشوائي</button>' +
+        '<button class="btn btn-green btn-sm" data-mkcode="' + o.id + '">إنشاء كود التسليم</button>' +
+        (code ? '<button class="btn btn-ghost btn-sm" data-copycode="' + code + '">نسخ الكود</button>' : '') +
+        (code ? '<button class="btn btn-ghost btn-sm" data-copylink="' + esc(personal) + '">نسخ لينك العميل</button>' : '') +
+        (code ? '<button class="btn btn-green btn-sm" data-wamsg="' + o.id + '">رسالة واتساب للعميل</button>' : '') +
+        (o.status !== "delivered" ? '<button class="btn btn-ghost btn-sm" data-mark="' + o.id + '">تم التسليم</button>' : '') +
+        '</div>' +
+        (code ? '<div class="code-box">' + esc(code) + '</div>' : '') +
+        '</div>';
+    }).join("");
+
+    $$("[data-f]").forEach(function(inp){
+      inp.addEventListener("change", function(){
+        var o = findOrder(inp.getAttribute("data-id"));
+        if(!o) return;
+        var f = inp.getAttribute("data-f");
+        if(f === "name") o.clientName = inp.value.trim(); else o[f] = inp.value.trim();
+        save();
+        var p = {}; p[f] = inp.value.trim(); storeUpdate(o, p);
+      });
+    });
+    $$("[data-genpass]").forEach(function(b){ b.addEventListener("click", function(){
+      var o = findOrder(b.getAttribute("data-genpass")); if(!o) return;
+      o.pass = genPass(); if(!o.user) o.user = "client" + String(DB.orders.length).padStart(2,"0");
+      save(); storeUpdate(o, {pass: o.pass, user: o.user}); renderDeliver(); toast("تم توليد باسورد");
+    });});
+    $$("[data-mkcode]").forEach(function(b){ b.addEventListener("click", function(){
+      var o = findOrder(b.getAttribute("data-mkcode")); if(!o) return;
+      if(!o.link){ toast("حط لينك الموقع الأول"); return; }
+      o.deliveryCode = b64e({n: o.clientName || (o.data && o.data.name) || "عميل", u: o.user || "", p: o.pass || "", l: o.link, t: nowStr()});
+      save(); renderDeliver(); toast("اتعمل كود التسليم ✓");
+    });});
+    $$("[data-copycode]").forEach(function(b){ b.addEventListener("click", function(){ copy(b.getAttribute("data-copycode")); }); });
+    $$("[data-copylink]").forEach(function(b){ b.addEventListener("click", function(){ copy(b.getAttribute("data-copylink")); }); });
+    $$("[data-mark]").forEach(function(b){ b.addEventListener("click", function(){
+      var o = findOrder(b.getAttribute("data-mark")); if(!o) return;
+      o.status = "delivered"; o.deliveredAt = nowStr(); save();
+      storeUpdate(o, {status:"delivered", deliveredAt: o.deliveredAt});
+      renderDeliver(); toast("تم تسجيل التسليم");
+    });});
+    $$("[data-wamsg]").forEach(function(b){ b.addEventListener("click", function(){
+      var o = findOrder(b.getAttribute("data-wamsg")); if(!o) return;
+      var code = o.deliveryCode || "";
+      var personal = baseUrl() + "#d=" + code;
+      var msg = "أهلاً " + (o.clientName || (o.data && o.data.name) || "") + "، مشروعك جاهز ✅\n\n" +
+        "لينك موقعك:\n" + o.link + "\n\n" +
+        "وخانة استلام المشروع على موقعنا:\n" + personal + "\n\n" +
+        "كود المشروع (احتفظ بيه):\n" + code;
+      var phone = String((o.data && o.data.who) || "").replace(/[^0-9]/g,"");
+      if(phone && phone.length === 11 && phone.charAt(0) === "0") phone = "20" + phone.slice(1);
+      var url = "https://wa.me/" + (phone || "") + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    });});
+  }
+
+  /* ---------- settings ---------- */
+  $("#savePwBtn").addEventListener("click", function(){
+    var a = $("#newPw").value, b = $("#newPw2").value;
+    var m = $("#pwSaveMsg");
+    if(a.length < 6){ m.style.color = "#ff9b9b"; m.textContent = "كلمة السر 6 حروف على الأقل."; return; }
+    if(a !== b){ m.style.color = "#ff9b9b"; m.textContent = "الكلمتين مش زي بعض."; return; }
+    DB.pw = a; save(); $("#newPw").value = ""; $("#newPw2").value = "";
+    m.style.color = "#2ee66b"; m.textContent = "تم تغيير كلمة السر ✓";
+  });
+  $("#saveNumsBtn").addEventListener("click", function(){
+    DB.settings.wa = $("#waNum").value.trim() || DB.settings.wa;
+    DB.settings.vf = $("#vfNum").value.trim() || DB.settings.vf;
+    save(); toast("تم الحفظ");
+  });
+  $("#exportBtn").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ibtikar-backup-" + new Date().toISOString().slice(0,10) + ".json";
+    a.click();
+  });
+  $("#importFileBtn").addEventListener("click", function(){ $("#importFile").click(); });
+  $("#importFile").addEventListener("change", function(e){
+    var f = e.target.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var d = JSON.parse(r.result);
+        if(d.orders) DB.orders = d.orders;
+        if(d.settings) DB.settings = d.settings;
+        if(d.pw) DB.pw = d.pw;
+        save(); render(); toast("تم استرجاع النسخة");
+      }catch(err){ toast("الملف مش صح"); }
+    };
+    r.readAsText(f);
+  });
+
+  function render(){
+    renderOrders(); renderDeliver();
+    $("#waNum").value = DB.settings.wa; $("#vfNum").value = DB.settings.vf;
+  }
+  if(!gate.classList.contains("hide")) { /* locked */ }
+  setInterval(function(){
+    if(!$("#tab-deliver").classList.contains("hide")) renderDeliver();
+  }, 30000);
+})();
+</script>
+</body>
+</html>
