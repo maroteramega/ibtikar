@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050705">
+<title>ابتكار | تصميم مواقع ومتاجر وأنظمة حجز</title>
+<meta name="description" content="ابتكار - عمرو محمد عبد الرحيم. تصميم مواقع ومتاجر إلكترونية وأنظمة حجز وأتمتة بالذكاء الاصطناعي. احكي فكرتك والمساعد الذكي يجهز لك العرض على واتساب.">
+<meta name="keywords" content="تصميم مواقع, متجر إلكتروني, تصميم لوجو, ميديا باير, أتمتة, ابتكار, عمرو محمد">
+<meta property="og:title" content="ابتكار | مواقع ومتاجر وأنظمة">
+<meta property="og:description" content="شغلك يستاهل موقع يوصلك لعملائك. تصميم مواقع، متاجر، أنظمة حجز، وأتمتة بالـ AI.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060806'/%3E%3Cpath d='M32 12l4.6 11.4L48 28l-11.4 4.6L32 44l-4.6-11.4L16 28l11.4-4.6z' fill='%232ee66b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#050705; --bg2:#080d09; --panel:#0b120d; --panel2:#0f1a12;
+  --green:#2ee66b; --green2:#1fbf5a; --green-dim:rgba(46,230,107,.14);
+  --ink:#eaf7ee; --muted:#8fa89a; --line:rgba(46,230,107,.16); --line2:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Cairo',system-ui,Tahoma,sans-serif;
+  line-height:1.75; overflow-x:hidden;
+  -webkit-user-select:none; user-select:none;
+}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--green);color:#04120a}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(700px 420px at 85% -8%, rgba(46,230,107,.16), transparent 65%),
+    radial-gradient(620px 420px at 8% 12%, rgba(46,230,107,.08), transparent 60%),
+    radial-gradient(900px 600px at 50% 108%, rgba(46,230,107,.07), transparent 65%);
+}
+main,header,footer{position:relative;z-index:1}
+
+/* header */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(5,7,5,.92),rgba(5,7,5,.72));
+  border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;gap:18px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand .mark{width:38px;height:38px;border-radius:12px;background:#070c08;border:1px solid var(--line);
+  display:grid;place-items:center;box-shadow:0 0 0 3px rgba(46,230,107,.05)}
+.brand .mark svg{width:22px;height:22px}
+.brand b{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--green);margin-top:-6px;font-weight:700}
+.menu{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.menu a{padding:9px 13px;border-radius:11px;font-size:14.5px;font-weight:600;color:#cfe0d6;transition:.2s}
+.menu a:hover{background:var(--green-dim);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:15px;padding:13px 22px;border-radius:14px;transition:.22s;white-space:nowrap}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green2));color:#03150b;box-shadow:0 10px 26px rgba(46,230,107,.25)}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(46,230,107,.34)}
+.btn-ghost{background:rgba(255,255,255,.04);color:#e8f5ec;border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(46,230,107,.1);border-color:var(--green)}
+.btn-sm{padding:10px 16px;font-size:13.5px;border-radius:11px}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:11px;
+  width:42px;height:42px;font-size:19px;cursor:pointer;margin-inline-start:auto}
+
+/* hero */
+.hero{padding:76px 0 54px;position:relative}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  color:var(--green);background:rgba(46,230,107,.08);border:1px solid var(--line);
+  padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero h1{font-size:clamp(30px,5.4vw,58px);line-height:1.22;margin:0 0 18px;font-weight:900;letter-spacing:-1.2px}
+.hero h1 span{color:var(--green);position:relative}
+.hero p.lead{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:660px;margin:0 0 30px;font-weight:400}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.hero-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:26px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(120deg,rgba(46,230,107,.25),transparent 45%);
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;pointer-events:none}
+.browser-dots{display:flex;gap:6px;margin-bottom:16px}
+.browser-dots i{width:9px;height:9px;border-radius:50%;background:#243026;display:block}
+.browser-dots i:first-child{background:var(--green)}
+.mock{background:#070c08;border:1px solid var(--line2);border-radius:16px;padding:16px}
+.mock h4{margin:0 0 6px;font-size:15px;font-weight:800}
+.mock p{margin:0;font-size:12.5px;color:var(--muted)}
+.mock-row{display:flex;gap:8px;margin-top:14px}
+.mock-row span{flex:1;height:52px;border-radius:10px;background:linear-gradient(135deg,#0e1a11,#0a130d);border:1px solid var(--line2)}
+.mock-row span:first-child{background:linear-gradient(135deg,rgba(46,230,107,.22),rgba(46,230,107,.05));border-color:var(--line)}
+.mock-bar{height:8px;border-radius:99px;background:#12201780;margin-top:10px}
+.mock-bar.w60{width:60%}
+.mock-bar.w40{width:40%}
+
+/* sections */
+section{padding:64px 0;scroll-margin-top:84px}
+.sec-head{margin-bottom:34px;max-width:760px}
+.sec-head .tag{color:var(--green);font-weight:800;font-size:13px;letter-spacing:1px;margin-bottom:8px;display:block}
+.sec-head h2{font-size:clamp(24px,3.6vw,38px);margin:0 0 10px;font-weight:900;letter-spacing:-.8px;line-height:1.3}
+.sec-head p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line2);
+  border-radius:var(--r);padding:22px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--line);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card .ico{width:44px;height:44px;border-radius:13px;background:rgba(46,230,107,.1);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:800}
+.card p{margin:0;font-size:13.6px;color:var(--muted);line-height:1.7}
+.card .num{position:absolute;top:14px;left:18px;font-size:13px;font-weight:900;color:rgba(46,230,107,.28)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-13px;inset-inline-start:18px;
+  width:28px;height:28px;border-radius:9px;background:var(--green);color:#03150b;font-weight:900;font-size:14px;
+  display:grid;place-items:center}
+.step h4{margin:10px 0 6px;font-size:15.5px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);
+  background:linear-gradient(160deg,#0d1610,#080d09);display:flex;flex-direction:column;transition:.25s}
+.work:hover{border-color:var(--line);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.work .top{height:132px;position:relative;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 120% at 30% 0%,rgba(46,230,107,.22),transparent 60%),linear-gradient(150deg,#0b1a10,#070c08)}
+.work .top b{font-size:30px;font-weight:900;letter-spacing:-1px;color:#dff7e7;opacity:.95}
+.work .top em{position:absolute;bottom:10px;inset-inline-start:14px;font-style:normal;font-size:11px;
+  color:var(--green);border:1px solid var(--line);padding:3px 9px;border-radius:99px;background:rgba(5,7,5,.6)}
+.work .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.work .body h3{margin:0;font-size:16px;font-weight:800}
+.work .body p{margin:0;font-size:13px;color:var(--muted);flex:1}
+.work .body a{margin-top:8px;font-size:13px;font-weight:800;color:var(--green);display:inline-flex;gap:6px;align-items:center}
+
+/* chat */
+.chat-shell{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.chat-info ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.chat-info li{display:flex;gap:10px;font-size:14px;color:#cfe0d6}
+.chat-info li i{color:var(--green);font-style:normal;font-weight:900}
+.chat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;height:560px}
+.chat-head{display:flex;align-items:center;gap:11px;padding:14px 16px;border-bottom:1px solid var(--line2);
+  background:rgba(46,230,107,.05)}
+.chat-head .av{width:38px;height:38px;border-radius:12px;background:rgba(46,230,107,.14);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:17px}
+.chat-head b{font-size:15px;display:block}
+.chat-head small{font-size:11.5px;color:var(--green);display:flex;align-items:center;gap:5px}
+.chat-head small i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.chat-body{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:#101a13;border:1px solid var(--line2);border-start-start-radius:5px;align-self:flex-start}
+.msg.user{background:linear-gradient(135deg,var(--green),var(--green2));color:#04170c;font-weight:700;
+  border-end-end-radius:5px;align-self:flex-end}
+.msg.sys{background:rgba(46,230,107,.07);border:1px dashed var(--line);color:#bfe6cc;font-size:12.5px;align-self:center;text-align:center}
+.typing{display:flex;gap:4px;align-self:flex-start;background:#101a13;border:1px solid var(--line2);padding:13px 16px;border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.4;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px}
+.quick button{background:rgba(46,230,107,.08);border:1px solid var(--line);color:#d7f2e0;font-family:inherit;
+  font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer;transition:.18s}
+.quick button:hover{background:var(--green);color:#03150b}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line2);background:rgba(0,0,0,.25)}
+.chat-input input{flex:1;background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  color:#eaf7ee;font-family:inherit;font-size:14px;outline:none}
+.chat-input input:focus{border-color:var(--green)}
+.chat-input button{width:46px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--green),var(--green2));
+  color:#03150b;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.summary-box{background:#0a110c;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;
+  line-height:1.9;color:#d7ece0;white-space:pre-wrap;word-break:break-word}
+
+/* pay + delivery */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pay-card{background:linear-gradient(160deg,rgba(46,230,107,.12),var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);padding:26px}
+.vf{display:flex;align-items:center;gap:14px;background:#0a110c;border:1px solid var(--line2);
+  border-radius:16px;padding:14px 16px;margin:16px 0}
+.vf .logo{width:44px;height:44px;border-radius:12px;background:#e60000;color:#fff;display:grid;place-items:center;
+  font-weight:900;font-size:13px;flex:0 0 auto}
+.vf b{font-size:19px;letter-spacing:1px;direction:ltr;display:block}
+.vf small{color:var(--muted);font-size:12px}
+.copy-btn{margin-inline-start:auto;background:rgba(46,230,107,.12);border:1px solid var(--line);color:var(--green);
+  font-family:inherit;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:10px;cursor:pointer}
+.deliver{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);
+  border-radius:var(--r);padding:26px}
+.code-input{display:flex;gap:8px;margin-top:16px}
+.code-input input{flex:1;background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;
+  color:#eaf7ee;font-family:inherit;font-size:14px;outline:none;direction:ltr;text-align:left}
+.code-input input:focus{border-color:var(--green)}
+.empty-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7}
+
+/* ai bubble in delivery */
+.ai-msg{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.ai-av{width:38px;height:38px;border-radius:12px;background:rgba(46,230,107,.14);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--green);font-size:17px;flex:0 0 auto}
+.ai-bubble{background:#101a13;border:1px solid var(--line2);border-radius:16px;border-start-start-radius:5px;
+  padding:12px 15px;font-size:14px;line-height:1.85;color:#e2f4e8}
+.ai-bubble b{color:var(--green)}
+/* delivery view */
+.view{position:fixed;inset:0;z-index:200;background:rgba(3,6,4,.97);backdrop-filter:blur(8px);
+  display:none;overflow-y:auto;padding:24px 0}
+.view.open{display:block}
+.view-box{width:min(640px,92vw);margin:0 auto;background:linear-gradient(170deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);position:relative}
+.view-close{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.06);border:1px solid var(--line2);
+  color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px}
+.delivered{text-align:center;padding:6px 0}
+.delivered .ok{width:64px;height:64px;border-radius:50%;background:rgba(46,230,107,.12);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.delivered h3{margin:0 0 6px;font-size:21px}
+.delivered p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.link-box{background:#0a110c;border:1px solid var(--line);border-radius:14px;padding:14px;word-break:break-all;
+  font-size:13px;color:var(--green);direction:ltr;text-align:left;margin-bottom:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line2);padding:44px 0 30px;margin-top:20px;background:linear-gradient(180deg,transparent,rgba(46,230,107,.04))}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+.foot h5{margin:0 0 12px;font-size:13px;color:var(--green);letter-spacing:1px}
+.foot a,.foot p{font-size:13.5px;color:var(--muted);margin:0 0 8px;display:block}
+.foot a:hover{color:#fff}
+.copyline{border-top:1px solid var(--line2);margin-top:30px;padding-top:18px;text-align:center;
+  font-size:12.5px;color:#6f8579}
+.copyline b{color:var(--green)}
+
+/* floating */
+.fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab button,.fab a{width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  font-size:22px;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:.2s}
+.fab .wa{background:#25d366;color:#062b12}
+.fab .ai{background:linear-gradient(135deg,var(--green),var(--green2));color:#03150b}
+.fab button:hover,.fab a:hover{transform:scale(1.07)}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#03150b;
+  font-weight:800;font-size:13.5px;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:300}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media(max-width:960px){
+  .hero-grid,.chat-shell,.split,.g4{grid-template-columns:1fr}
+  .g3,.work-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+  .menu.open{display:flex;position:absolute;top:72px;inset-inline:0;background:#070c08;border-bottom:1px solid var(--line);
+    padding:14px;flex-direction:column;z-index:70}
+  .burger{display:block}
+  .hero{padding:44px 0 34px}
+  .chat{height:520px}
+}
+@media(max-width:600px){
+  .g3,.work-grid,.g2,.steps{grid-template-columns:1fr}
+  .nav{gap:10px;height:64px}
+  .brand b{font-size:19px}
+  .chat{height:480px}
+  section{padding:46px 0}
+  .msg{max-width:92%}
+  .view-box{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l5.6 13.9L51.5 27 37.6 32.6 32 46.5 26.4 32.6 12.5 27l13.9-5.1z" fill="#2ee66b"/><circle cx="32" cy="54" r="4" fill="#2ee66b" opacity=".55"/></svg>
+      </span>
+      <span><b>ابتكار</b><small>IBTIKAR</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#services">خدماتي</a>
+      <a href="#web">تصميم المواقع</a>
+      <a href="#work">شغلي</a>
+      <a href="#assistant">المساعد الذكي</a>
+      <a href="#pay">الدفع</a>
+      <a href="#delivery">استلام مشروعك</a>
+      <a class="btn btn-green btn-sm" href="https://wa.me/201067763081" target="_blank" rel="noopener">اتكلم معايا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i> مواقع ومتاجر وأنظمة بتتبني بالذكاء الاصطناعي</span>
+        <h1>شغلك محتاج <span>موقع</span> يوصّلك للعميل بدل ما تلف عليه</h1>
+        <p class="lead">ابتكار بتبني لك موقع أو متجر أو نظام حجز شكله يفرق، وبيشتغل على الموبايل، وبتقدر تعدّل فيه بنفسك. احكي فكرتك للمساعد الذكي، وهو يجهّز لك العرض ويبعته على واتساب على طول.</p>
+        <div class="hero-actions">
+          <button class="btn btn-green" data-open-chat>ابدأ مشروعك دلوقتي</button>
+          <a class="btn btn-ghost" href="#work">شوف شغلي</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="mock">
+          <h4>موقعك جاهز</h4>
+          <p>تصميم بيتظبط على مقاس شغلك</p>
+          <div class="mock-row"><span></span><span></span><span></span></div>
+          <div class="mock-bar w60"></div>
+          <div class="mock-bar w40"></div>
+        </div>
+        <div class="mock" style="margin-top:12px">
+          <h4 style="color:#2ee66b">بياناتك تتحكم فيها</h4>
+          <p>أرقامك، صورك، أسعارك، وأقسامك من لوحة تحكم بسيطة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">الخدمات</span>
+        <h2>تخصصات كتير تحت سقف واحد</h2>
+        <p>مش بس موقع. من الفكرة للتنفيذ، ومن التصميم للتسويق، كل اللي شغلك محتاجه أونلاين.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><span class="num">01</span><div class="ico">🖥️</div><h3>تصميم المواقع</h3><p>موقع تعريفي لشغلك بشكل عصري، سريع، وبيشتغل على أي موبايل.</p></div>
+        <div class="card"><span class="num">02</span><div class="ico">🛍️</div><h3>المتاجر الإلكترونية</h3><p>متجر بمنتجات وأقسام وسلة وطلب أونلاين، وإدارة كاملة من لوحة تحكم.</p></div>
+        <div class="card"><span class="num">03</span><div class="ico">📅</div><h3>أنظمة الحجز والطلبات</h3><p>حجز مواعيد أو طلبات بتوصل لك على واتساب وفي لوحة التحكم.</p></div>
+        <div class="card"><span class="num">04</span><div class="ico">🎯</div><h3>صفحات هبوط للحملات</h3><p>صفحة واحدة بتركز على منتج أو عرض وبتزوّد الاستفسارات.</p></div>
+        <div class="card"><span class="num">05</span><div class="ico">🎨</div><h3>لوجو وهوية بصرية</h3><p>لوجو وألوان وخطوط بتخلي شكل البراند ثابت في كل حاجة.</p></div>
+        <div class="card"><span class="num">06</span><div class="ico">📣</div><h3>إدارة إعلانات (ميديا باير)</h3><p>حملات ممولة على فيسبوك وإنستجرام باستهداف ومتابعة للأرقام.</p></div>
+        <div class="card"><span class="num">07</span><div class="ico">🤖</div><h3>أتمتة بالذكاء الاصطناعي</h3><p>شات بوت بيرد على العملاء، وربط الأدوات ببعضها لتقليل الشغل اليدوي.</p></div>
+        <div class="card"><span class="num">08</span><div class="ico">🎬</div><h3>فيديوهات AI</h3><p>فيديوهات إعلانية وقصيرة لمنتجاتك وشغلك جاهزة للنشر.</p></div>
+        <div class="card"><span class="num">09</span><div class="ico">🎓</div><h3>منصات تعليمية</h3><p>منصة كورسات وامتحانات ومحتوى للطلاب، بتسجيل ومتابعة.</p></div>
+        <div class="card"><span class="num">10</span><div class="ico">🔐</div><h3>لوحات تحكم خاصة</h3><p>صفحة إدارة ليك انت بس، تعدّل منها كل حاجة في موقعك.</p></div>
+        <div class="card"><span class="num">11</span><div class="ico">🔍</div><h3>ظهور على جوجل</h3><p>إعداد أساسيات السيو والخرايط عشان عملاء يلاقوك على جوجل.</p></div>
+        <div class="card"><span class="num">12</span><div class="ico">🛠️</div><h3>صيانة وتعديلات</h3><p>متابعة بعد التسليم، تحديثات، وإصلاح أي حاجة في الموقع.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="web">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">تصميم المواقع</span>
+        <h2>موقعك من أول فكرة لحد ما يبقى شغال</h2>
+        <p>بنشتغل على أربع خطوات واضحة، وانت معاك كل مرحلة.</p>
+      </div>
+      <div class="steps" style="margin-bottom:34px">
+        <div class="step"><h4>الفكرة والتفاصيل</h4><p>بنسأل على نشاطك، ألوانك، أرقامك، ولينكاتك، وبنحدد شكل الموقع.</p></div>
+        <div class="step"><h4>التصميم</h4><p>بنعمل شكل الموقع ونبعتلك تشوفه، وتعدّل براحتك قبل التنفيذ.</p></div>
+        <div class="step"><h4>التنفيذ</h4><p>بنبني الصفحات والأقسام، ونربط الطلبات على واتساب ولوحة التحكم.</p></div>
+        <div class="step"><h4>التسليم</h4><p>بنبعتلك لينك موقعك من لوحة التحكم، مع طريقة إدارة المحتوى.</p></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><div class="ico">✅</div><h3>اللي بيوصلك</h3><p>موقع كامل، نسخة على الموبايل، لوحة تحكم، رابط دائم، ودعم بعد التسليم. وأي تعديل في الألوان أو الكلام أو الصور تقدر تعمله بنفسك.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>سرعة في التنفيذ</h3><p>الموقع البسيط بيخلص في أيام قليلة، والمشاريع الكبيرة بنقسّمها على مراحل. بتتابع كل خطوة من لوحة التحكم اللي بتبعتها لك.</p></div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-green" data-open-chat>احكي فكرتك للمساعد</button>
+        <a class="btn btn-ghost" href="https://wa.me/201067763081" target="_blank" rel="noopener">كلّمني على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">شغلي</span>
+        <h2>مواقع اتعملت وطلعت النور</h2>
+        <p>دي شغل حقيقي شغال دلوقتي، اضغط على أي واحد وشوفه بنفسك.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work"><div class="top"><b>YOBE</b><em>متجر ملابس</em></div><div class="body"><h3>يوبي | ملابس حريمي</h3><p>متجر كامل بأقسام ومقاسات وألوان، وطلب أونلاين، ولوحة تحكم لصاحبة المحل.</p><a href="https://yobe-eg.github.io/shop/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>STORY</b><em>براند دنيم</em></div><div class="body"><h3>ستوري | دنيم</h3><p>موقع براند بأسلوب بصري قوي، بيعرض المنتجات والهوية بشكل مختلف.</p><a href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>الأكّيل</b><em>مطعم</em></div><div class="body"><h3>الأكّيل | كشري وطواجن</h3><p>منيو وطلب أونلاين لمطعم كشري، بعروض وأقسام وسلة طلبات.</p><a href="https://maroteramega.github.io/majnoon/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>أبو حمزة</b><em>فول وفلافل</em></div><div class="body"><h3>أبو حمزة | فول وفلافل</h3><p>موقع محل سندوتشات بمنيو كامل وصور للأصناف وعروض يومية.</p><a href="https://maroteramega.github.io/abuhamza/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>النور</b><em>صيدلية</em></div><div class="body"><h3>صيدلية النور</h3><p>صيدلية وعيادة في موقع واحد: طلب أونلاين وحجز دكتور.</p><a href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>نواة</b><em>تعليم</em></div><div class="body"><h3>نواة | منصة تعليمية</h3><p>منصة لمدرس علوم: كورسات وامتحانات وشرح، بتصميم هادي ومنظم.</p><a href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>التقييمات</b><em>تعليم</em></div><div class="body"><h3>موقع التقييمات</h3><p>موقع لتقييمات الصف الأول الثانوي، بأسئلة وإجابات ومتابعة.</p><a href="https://maroteramega.github.io/taqyeemat/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+        <article class="work"><div class="top"><b>بيت المواقع</b><em>معرض</em></div><div class="body"><h3>بيت المواقع</h3><p>صفحة بتجمع نماذج المواقع كلها في مكان واحد بشكل مبتكر.</p><a href="https://maroteramega.github.io/amr-sites/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></article>
+      </div>
+      <p class="empty-note">عايز تشوف شغل أكتر أو نموذج في مجالك؟ كلّمني وهبعتلك.</p>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">المساعد الذكي</span>
+        <h2>احكي فكرتك، والمساعد يجهّز الطلب</h2>
+        <p>المساعد بيسألك أسئلة جاهزة عن شغلك: النشاط، الألوان، الأرقام، اللينكات، اللوكيشن. وفي الآخر الطلب كله بيوصل على واتساب.</p>
+      </div>
+      <div class="chat-shell">
+        <div class="chat-info">
+          <h3 style="margin:0 0 8px;font-size:19px">إيه اللي المساعد بيسأل عليه؟</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">كل حاجة محتاجها عشان أعملك عرض واضح من غير مكالمات كتير.</p>
+          <ul>
+            <li><i>◆</i> نوع المشروع: موقع، متجر، صفحة هبوط، نظام حجز.</li>
+            <li><i>◆</i> مجالك واسم النشاط.</li>
+            <li><i>◆</i> الألوان والشكل اللي بتحبه.</li>
+            <li><i>◆</i> الأرقام واللينكات اللي تتحط في الموقع.</li>
+            <li><i>◆</i> العنوان أو اللوكيشن.</li>
+            <li><i>◆</i> أي تفاصيل زيادة: صور، أقسام، عروض.</li>
+            <li><i>◆</i> اسمك ورقمك للتواصل.</li>
+          </ul>
+          <p class="empty-note">الطلب بيوصلك انت كمان في لوحة التحكم، وبتقدر ترجعله في أي وقت.</p>
+        </div>
+        <div class="chat" id="chatPanel">
+          <div class="chat-head">
+            <span class="av">✦</span>
+            <span><b>مساعد ابتكار</b><small><i></i> متاح دلوقتي</small></span>
+          </div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="quick" id="quick"></div>
+          <form class="chat-input" id="chatForm" autocomplete="off">
+            <input id="chatInput" placeholder="اكتب هنا..." aria-label="اكتب رسالتك">
+            <button type="submit" aria-label="إرسال">↑</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pay">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">الدفع</span>
+        <h2>الدفع والتحويل</h2>
+        <p>التحويل على فودافون كاش، وبعد التحويل ابعت صورة التحويل على واتساب.</p>
+      </div>
+      <div class="split">
+        <div class="pay-card">
+          <h3 style="margin:0 0 6px;font-size:19px">فودافون كاش</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">رقم التحويل الرسمي:</p>
+          <div class="vf">
+            <span class="logo">VF</span>
+            <span><b id="vfNumber">01067763081</b><small>فودافون كاش — عمرو محمد</small></span>
+            <button class="copy-btn" data-copy="01067763081">نسخ</button>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin:0">الدفعة المقدمة والتفاصيل بتتفق عليها قبل بدء الشغل، ومفيش أي مبلغ بيتحول قبل ما توافق على العرض.</p>
+        </div>
+        <div class="pay-card">
+          <h3 style="margin:0 0 6px;font-size:19px">بعد ما تحوّل</h3>
+          <p style="font-size:13.5px;color:#cfe0d6;margin:0 0 14px">ابعت صورة التحويل واسم المشروع على واتساب، وهنبدأ على طول.</p>
+          <a class="btn btn-green" href="https://wa.me/201067763081?text=%D8%A8%D8%B9%D8%AA%D9%84%D9%83%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84" target="_blank" rel="noopener">ابعت صورة التحويل</a>
+          <p class="empty-note">لو في أي مشكلة في التحويل كلّمني على نفس الرقم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">استلام مشروعك</span>
+        <h2>خانة استلام اللينك</h2>
+        <p>لما مشروعك يخلص، هتلاقي هنا لينك موقعك. ادخل باسم المستخدم والباسورد اللي وصلك من عمرو، والخانة دي بتفضل معاك ومش بتنتهي.</p>
+      </div>
+      <div class="split">
+        <div class="deliver">
+          <h3 style="margin:0 0 6px;font-size:18px">حسابك</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px">ادخل بحسابك تشوف طلباتك ولينك موقعك في أي وقت، من أي جهاز.</p>
+          <div id="authForms">
+            <div style="display:flex;gap:8px;margin:0 0 10px">
+              <button class="btn btn-green btn-sm" id="tabLogin" type="button">دخول</button>
+              <button class="btn btn-ghost btn-sm" id="tabSignup" type="button">حساب جديد</button>
+            </div>
+            <div id="loginForm" style="display:grid;gap:8px">
+              <input id="loginUser" placeholder="اسم المستخدم" autocomplete="username" style="background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:#eaf7ee;font-family:inherit;font-size:14px;outline:none;direction:ltr;text-align:left">
+              <input id="loginPass" type="password" placeholder="الباسورد" autocomplete="current-password" style="background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:#eaf7ee;font-family:inherit;font-size:14px;outline:none;direction:ltr;text-align:left">
+              <button class="btn btn-green" id="loginBtn" type="button" style="width:100%;margin-top:4px">دخول</button>
+            </div>
+            <div id="signupForm" style="display:none;gap:8px">
+              <input id="suName" placeholder="اسمك" style="background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:#eaf7ee;font-family:inherit;font-size:14px;outline:none">
+              <input id="suPhone" placeholder="رقم الموبايل (واتساب)" inputmode="tel" style="background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:#eaf7ee;font-family:inherit;font-size:14px;outline:none;direction:ltr;text-align:left">
+              <input id="suUser" placeholder="اسم مستخدم جديد" autocomplete="username" style="background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:#eaf7ee;font-family:inherit;font-size:14px;outline:none;direction:ltr;text-align:left">
+              <input id="suPass" type="password" placeholder="كلمة سر (٦ حروف على الأقل)" autocomplete="new-password" style="background:#0a110c;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:#eaf7ee;font-family:inherit;font-size:14px;outline:none;direction:ltr;text-align:left">
+              <button class="btn btn-green" id="suBtn" type="button" style="width:100%;margin-top:4px">اعمل حساب</button>
+            </div>
+            <p class="empty-note" id="loginMsg"></p>
+          </div>
+          <div id="myPanel" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+              <b id="myName" style="font-size:15px"></b>
+              <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">خروج</button>
+            </div>
+            <div id="myList"></div>
+          </div>
+        </div>
+        <div class="deliver">
+          <h3 style="margin:0 0 6px;font-size:18px">أو عندك كود مشروع؟</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0">لو عمرو بعتلك كود، الصقه هنا وشوف لينك موقعك.</p>
+          <div class="code-input">
+            <input id="codeInput" placeholder="كود المشروع" aria-label="كود المشروع">
+            <button class="btn btn-green btn-sm" id="codeBtn">استلام</button>
+          </div>
+          <p class="empty-note" id="codeMsg"></p>
+          <p class="empty-note">لسه مطلبتش؟ ابعت فكرتك للمساعد الذكي والطلب يوصل على واتساب على طول.</p>
+          <button class="btn btn-ghost btn-sm" data-open-chat>احكي فكرتك</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <span class="mark"><svg viewBox="0 0 64 64"><path d="M32 8l5.6 13.9L51.5 27 37.6 32.6 32 46.5 26.4 32.6 12.5 27l13.9-5.1z" fill="#2ee66b"/></svg></span>
+          <span><b>ابتكار</b><small>IBTIKAR</small></span>
+        </div>
+        <p>تصميم مواقع ومتاجر وأنظمة، وأتمتة بالذكاء الاصطناعي.</p>
+      </div>
+      <div>
+        <h5>تواصل</h5>
+        <a href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a>
+        <a href="tel:+201067763081">تليفون: 01067763081</a>
+        <a href="https://wa.me/201067763081" target="_blank" rel="noopener">فودافون كاش: 01067763081</a>
+      </div>
+      <div>
+        <h5>روابط</h5>
+        <a href="#services">الخدمات</a>
+        <a href="#work">شغلي</a>
+        <a href="#delivery">استلام مشروعك</a>
+        <a href="admin.html">صفحة الإدارة</a>
+      </div>
+    </div>
+    <div class="copyline">© <span id="year">2026</span> <b>ابتكار</b> — عمرو محمد عبد الرحيم. جميع الحقوق محفوظة. الموقع وصوره وتصميمه ملك خاص، وأي نسخ أو إعادة استخدام غير مسموح.</div>
+  </div>
+</footer>
+
+<div class="fab">
+  <button class="ai" data-open-chat aria-label="المساعد الذكي">✦</button>
+  <a class="wa" href="https://wa.me/201067763081" target="_blank" rel="noopener" aria-label="واتساب">✆</a>
+</div>
+
+<div class="view" id="deliveryView">
+  <div class="view-box">
+    <button class="view-close" id="viewClose" aria-label="إغلاق">✕</button>
+    <div id="deliveryContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  "use strict";
+  var WA_NUMBER = "201067763081";
+  var STORE_URL = "https://script.google.com/macros/s/AKfycbwBERILZzSG48nakkKn4PGxRfFsKhRl2I5_84UG3gseMbzXsx_PBiji7dVkR13vqSUORg/exec";
+  var ADD_TOKEN = "ibadd7f3c91a2";
+  var WA_DISPLAY = "01067763081";
+
+  /* ---------- helpers ---------- */
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function b64e(obj){
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = "";
+    for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function b64d(str){
+    try{
+      var s = str.replace(/-/g,"+").replace(/_/g,"/");
+      while(s.length%4) s += "=";
+      var bin = atob(s);
+      var bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return null; }
+  }
+  var toastEl = $("#toast"), toastT;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast("تم النسخ");},function(){fallbackCopy(txt);});
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt){
+    var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");toast("تم النسخ");}catch(e){toast("مقدرتش أنسخ، اعمله يدوي");}
+    document.body.removeChild(ta);
+  }
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- menu ---------- */
+  var burger = $("#burger"), menu = $("#menu");
+  burger.addEventListener("click", function(){ menu.classList.toggle("open"); });
+  $$("#menu a").forEach(function(a){ a.addEventListener("click", function(){ menu.classList.remove("open"); }); });
+
+  /* ---------- copy buttons ---------- */
+  $$("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy")); });
+  });
+
+  /* ---------- chat engine ---------- */
+  var STEPS = [
+    {id:"type", q:"أهلاً بيك في ابتكار ✦\nأنا المساعد الذكي. هسألك كام سؤال سريع عن شغلك، وفي الآخر الطلب كله يوصل على واتساب.\n\nنبدأ بنوع المشروع: عايز إيه؟",
+      quick:["موقع تعريفي","متجر إلكتروني","صفحة هبوط","نظام حجز","حاجة تانية"]},
+    {id:"field", q:"تمام. مجالك إيه؟ (مطعم، عيادة، ملابس، تعليم، خدمات، صيدلية...)"},
+    {id:"name", q:"اسم النشاط أو المشروع إيه؟"},
+    {id:"colors", q:"الألوان اللي بتحبها إيه؟",
+      quick:["أخضر وأسود","أسود وذهبي","أزرق وأبيض","أحمر وأسود","سيبها ليك"]},
+    {id:"look", q:"والشكل العام يكون إزاي؟",
+      quick:["عصري وبسيط","فخم","جريء وملفت","هادي ومرتب"]},
+    {id:"pages", q:"كام صفحة تقريبًا؟",
+      quick:["صفحة واحدة","3 إلى 5 صفحات","أكتر من 5","مش متأكد"]},
+    {id:"numbers", q:"الأرقام اللي تتحط في الموقع؟ (واتساب / تليفون) — اكتبهم هنا"},
+    {id:"links", q:"لينكات السوشيال أو أي لينك يتحط في الموقع؟ (فيسبوك، انستجرام، تيك توك، خرايط)"},
+    {id:"loc", q:"العنوان أو اللوكيشن اللي يظهر في الموقع؟"},
+    {id:"notes", q:"أي تفاصيل تانية تحبها في الموقع؟ (صور، أقسام، عروض، منتجات)"},
+    {id:"who", q:"آخر حاجة: اسمك ورقمك عشان أكلمك؟"}
+  ];
+  var chatBody = $("#chatBody"), quickBox = $("#quick"), chatForm = $("#chatForm"), chatInput = $("#chatInput");
+  var answers = {}, stepIndex = 0, finished = false, started = false;
+
+  function scrollChat(){ chatBody.scrollTop = chatBody.scrollHeight; }
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "msg " + who; d.textContent = text;
+    chatBody.appendChild(d); scrollChat(); return d;
+  }
+  function typing(){
+    var d = document.createElement("div");
+    d.className = "typing"; d.innerHTML = "<i></i><i></i><i></i>";
+    chatBody.appendChild(d); scrollChat(); return d;
+  }
+  function botSay(text, delay){
+    var t = typing();
+    setTimeout(function(){ t.remove(); addMsg(text, "bot"); }, delay || 520);
+  }
+  function setQuick(list){
+    quickBox.innerHTML = "";
+    (list||[]).forEach(function(label){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label;
+      b.addEventListener("click", function(){ handleAnswer(label); });
+      quickBox.appendChild(b);
+    });
+  }
+  function askStep(){
+    if(stepIndex >= STEPS.length){ finish(); return; }
+    var s = STEPS[stepIndex];
+    setQuick(s.quick);
+    botSay(s.q, 560);
+  }
+  function handleAnswer(text){
+    if(finished) { if(/^(ابدأ من جديد|من الأول)$/.test(text.trim())) restart(); return; }
+    var s = STEPS[stepIndex];
+    if(!s) return;
+    addMsg(text, "user");
+    answers[s.id] = text.trim();
+    stepIndex++;
+    setQuick([]);
+    askStep();
+  }
+  chatForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = chatInput.value.trim();
+    if(!v) return;
+    chatInput.value = "";
+    if(!started){ start(); return; }
+    handleAnswer(v);
+  });
+  function start(){
+    started = true;
+    askStep();
+  }
+  function restart(){
+    answers = {}; stepIndex = 0; finished = false; chatBody.innerHTML = "";
+    setQuick([]); askStep();
+  }
+
+  function orderText(){
+    var a = answers;
+    var lines = [
+      "طلب موقع جديد — ابتكار",
+      "نوع المشروع: " + (a.type||"-"),
+      "المجال: " + (a.field||"-"),
+      "اسم النشاط: " + (a.name||"-"),
+      "الألوان: " + (a.colors||"-"),
+      "الشكل العام: " + (a.look||"-"),
+      "عدد الصفحات: " + (a.pages||"-"),
+      "الأرقام: " + (a.numbers||"-"),
+      "اللينكات: " + (a.links||"-"),
+      "اللوكيشن: " + (a.loc||"-"),
+      "تفاصيل إضافية: " + (a.notes||"-"),
+      "الاسم والرقم: " + (a.who||"-"),
+      "كود الطلب: " + b64e(a)
+    ];
+    return lines.join("\n");
+  }
+  function sendToStore(){
+    var a = answers || {};
+    var payload = {
+      name: a.name || "", phone: a.numbers || "", type: a.type || "", field: a.field || "",
+      colors: a.colors || "", look: a.look || "", pages: a.pages || "", numbers: a.numbers || "",
+      links: a.links || "", loc: a.loc || "", notes: a.notes || "", who: a.who || ""
+    };
+    try{ var ss = getSession(); if(ss && ss.token) payload.clientId = ss.token; }catch(e){}
+    try{
+      var url = STORE_URL + "?action=add&token=" + ADD_TOKEN + "&data=" + encodeURIComponent(JSON.stringify(payload));
+      fetch(url, {mode:"cors"}).catch(function(){});
+    }catch(e){}
+  }
+  function finish(){
+    finished = true;
+    var a = answers;
+    var summary = "نوع المشروع: " + (a.type||"-") +
+      "\nالمجال: " + (a.field||"-") +
+      "\nاسم النشاط: " + (a.name||"-") +
+      "\nالألوان: " + (a.colors||"-") +
+      "\nالشكل: " + (a.look||"-") +
+      "\nالصفحات: " + (a.pages||"-") +
+      "\nالأرقام: " + (a.numbers||"-") +
+      "\nاللينكات: " + (a.links||"-") +
+      "\nاللوكيشن: " + (a.loc||"-") +
+      "\nتفاصيل: " + (a.notes||"-") +
+      "\nالتواصل: " + (a.who||"-");
+    var wrap = document.createElement("div");
+    wrap.className = "msg bot";
+    wrap.innerHTML = '<div style="margin-bottom:8px">تمام، جهزتلك ملخص الطلب ده:</div><div class="summary-box"></div>';
+    wrap.querySelector(".summary-box").textContent = summary;
+    chatBody.appendChild(wrap);
+    var actions = document.createElement("div");
+    actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:4px";
+    var sendBtn = document.createElement("a");
+    sendBtn.className = "btn btn-green btn-sm";
+    sendBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(orderText());
+    sendBtn.target = "_blank"; sendBtn.rel = "noopener";
+    sendBtn.textContent = "إرسال الطلب على واتساب";
+    sendBtn.addEventListener("click", function(){ sendToStore(); });
+    var copyBtn = document.createElement("button");
+    copyBtn.className = "btn btn-ghost btn-sm"; copyBtn.type = "button";
+    copyBtn.textContent = "نسخ كود الطلب";
+    copyBtn.addEventListener("click", function(){ copyText(b64e(answers)); sendToStore(); });
+    var again = document.createElement("button");
+    again.className = "btn btn-ghost btn-sm"; again.type = "button";
+    again.textContent = "من الأول";
+    again.addEventListener("click", restart);
+    actions.appendChild(sendBtn); actions.appendChild(copyBtn); actions.appendChild(again);
+    chatBody.appendChild(actions);
+    botSay("ابعت الطلب على واتساب وهرد عليك بالعرض والسعر. لو حابب تعدّل أي إجابة اضغط \"من الأول\".", 400);
+    scrollChat();
+  }
+
+  /* open chat from buttons */
+  $$("[data-open-chat]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var panel = $("#assistant");
+      panel.scrollIntoView({behavior:"smooth", block:"start"});
+      if(!started){ start(); }
+      setTimeout(function(){ chatInput.focus({preventScroll:true}); }, 500);
+    });
+  });
+
+  /* ---------- delivery / client login ---------- */
+  var deliveryView = $("#deliveryView"), deliveryContent = $("#deliveryContent");
+  var STORE_KEY = "ibtikar_project_v1";
+
+  function escapeHtml(x){ return String(x==null?"":x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function sha256hex(txt){
+    var enc = new TextEncoder().encode(txt);
+    return crypto.subtle.digest("SHA-256", enc).then(function(buf){
+      var arr = new Uint8Array(buf), out = "";
+      for(var i=0;i<arr.length;i++){ out += ("0" + arr[i].toString(16)).slice(-2); }
+      return out;
+    });
+  }
+
+  function renderDelivery(data, remember){
+    var link = data.l || "";
+    var name = data.n || "بيك";
+    var sub = data.p ? ("مشروعك: " + data.p) : "مشروعك";
+    var html =
+      '<div class="ai-msg">' +
+        '<span class="ai-av">✦</span>' +
+        '<div class="ai-bubble">أهلاً <b>' + escapeHtml(name) + '</b> 👋<br>' +
+        'اللينك جاهز من عمرو. ' + escapeHtml(sub) + ' اتنفذ وطلع النور، وتقدر تفتحه من هنا في أي وقت.<br>' +
+        '<span style="color:#8fa89a;font-size:12px">اللينك ثابت ومش بينتهي، ومحدش بيشوفه غيرك.</span></div>' +
+      '</div>' +
+      '<div class="link-box" style="margin-top:16px">' + escapeHtml(link) + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<a class="btn btn-green" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">افتح الموقع</a>' +
+        '<button class="btn btn-ghost" id="copyLink">نسخ اللينك</button>' +
+      '</div>' +
+      '<p class="empty-note" style="margin-top:16px">' + (data.t ? 'تاريخ التسليم: ' + escapeHtml(data.t) : '') + '</p>';
+    deliveryContent.innerHTML = html;
+    var cl = $("#copyLink");
+    if(cl) cl.addEventListener("click", function(){ copyText(link); });
+    if(remember){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({n:name,l:link,t:data.t||"",p:data.p||""})); }catch(e){} }
+  }
+  function pendingView(name){
+    deliveryContent.innerHTML =
+      '<div class="ai-msg"><span class="ai-av">✦</span><div class="ai-bubble">أهلاً <b>' + escapeHtml(name||"بيك") + '</b> 👋<br>' +
+      'طلبك عند عمرو وبيتجهز دلوقتي. أول ما يخلص، هتلاقي اللينك هنا في نفس الخانة، وهنبعتلك رسالة على واتساب كمان.</div></div>' +
+      '<p class="empty-note">لو استنيت كتير، كلّم عمرو على واتساب: 01067763081</p>';
+  }
+
+  function openDelivery(data, remember){
+    renderDelivery(data, remember);
+    deliveryView.classList.add("open");
+    document.body.style.overflow = "hidden";
+    history.pushState({view:"delivery"}, "", location.pathname + location.search);
+  }
+  function openPending(name){
+    pendingView(name);
+    deliveryView.classList.add("open");
+    document.body.style.overflow = "hidden";
+    history.pushState({view:"delivery"}, "", location.pathname + location.search);
+  }
+  function closeDelivery(){
+    deliveryView.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  $("#viewClose").addEventListener("click", function(){ history.back(); });
+  window.addEventListener("popstate", function(){
+    if(deliveryView.classList.contains("open")) closeDelivery();
+  });
+
+  var SESSION_KEY = "ibtikar_client_v1";
+  function store(qs){
+    return fetch(STORE_URL + "?" + qs, {cache:"no-store"}).then(function(r){ return r.json(); });
+  }
+  function q_(o){ return encodeURIComponent(JSON.stringify(o)); }
+  function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }catch(e){ return null; } }
+  function setSession(x){ try{ localStorage.setItem(SESSION_KEY, JSON.stringify(x)); }catch(e){} }
+  function clearSession(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
+  var STATUS_AR = {new:"وصلنا وبنراجعه", approved:"تمت الموافقة", building:"بيتبني دلوقتي", delivered:"تم التسليم"};
+
+  function showAuth(){
+    $("#authForms").style.display = "block";
+    $("#myPanel").style.display = "none";
+  }
+  function showPanel(s){
+    $("#authForms").style.display = "none";
+    $("#myPanel").style.display = "block";
+    $("#myName").textContent = s.name || "";
+    $("#myList").innerHTML = '<p class="empty-note">بجيب طلباتك...</p>';
+    store("action=myorders&token=" + encodeURIComponent(s.token)).then(function(j){
+      if(!j || !j.ok){ clearSession(); showAuth(); $("#loginMsg").textContent = "الجلسة انتهت، ادخل تاني."; return; }
+      var os = j.orders || [];
+      if(!os.length){
+        $("#myList").innerHTML = '<p class="empty-note">مفيش طلبات على الحساب ده لسه. اطلب من المساعد الذكي بنفس رقم الموبايل اللي سجلت بيه، والطلب هيتحط هنا لوحده.</p>';
+        return;
+      }
+      $("#myList").innerHTML = os.map(function(o, idx){
+        var st = STATUS_AR[o.status] || "قيد المتابعة";
+        var done = o.status === "delivered" && o.link;
+        var cls = done ? "btn btn-green btn-sm" : "btn btn-ghost btn-sm";
+        return '<div class="order-card" style="border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+            '<b style="font-size:14.5px">' + escapeHtml(o.name || "طلب") + '</b>' +
+            '<span style="font-size:12px;color:#2ee66b;background:rgba(46,230,107,.12);border:1px solid var(--line);border-radius:999px;padding:2px 10px">' + escapeHtml(st) + '</span>' +
+          '</div>' +
+          '<div style="font-size:12.5px;color:#8fa89a;margin-top:4px">' + escapeHtml(o.type || "") + (o.ts ? " · " + escapeHtml(o.ts) : "") + '</div>' +
+          (done ? '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="' + cls + '" data-open="' + idx + '">افتح مشروعي</button>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-copy="' + escapeHtml(o.link) + '">نسخ اللينك</button></div>' : '') +
+        '</div>';
+      }).join("");
+      Array.prototype.forEach.call($("#myList").querySelectorAll("[data-open]"), function(b){
+        b.addEventListener("click", function(){
+          var o = os[+b.getAttribute("data-open")];
+          openDelivery({n:(getSession()||{}).name || "بيك", l:o.link, p:o.user || "", t:o.deliveredAt || ""}, false);
+        });
+      });
+      Array.prototype.forEach.call($("#myList").querySelectorAll("[data-copy]"), function(b){
+        b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy")); });
+      });
+    }).catch(function(){
+      $("#myList").innerHTML = '<p class="empty-note">مش قادر أوصل للبيانات دلوقتي. جرّب تاني بعد شوية.</p>';
+    });
+  }
+
+  function doLogin(){
+    var u = ($("#loginUser").value || "").trim();
+    var p = $("#loginPass").value || "";
+    var msg = $("#loginMsg");
+    if(!u || !p){ msg.textContent = "اكتب اسم المستخدم والباسورد."; return; }
+    msg.style.color = "#8fa89a"; msg.textContent = "بدخل...";
+    store("action=login&data=" + q_({user:u, pass:p})).then(function(j){
+      if(!j || !j.ok){ msg.textContent = (j && j.msg) || "مش قادر أدخل، جرّب تاني."; return; }
+      msg.textContent = "";
+      var s = {token:j.token, clientId:j.clientId, name:j.name};
+      setSession(s); showPanel(s);
+    }).catch(function(){ msg.textContent = "مش قادر أوصل للسيرفر دلوقتي."; });
+  }
+
+  function doSignup(){
+    var name = ($("#suName").value || "").trim();
+    var phone = ($("#suPhone").value || "").trim();
+    var user = ($("#suUser").value || "").trim();
+    var pass = $("#suPass").value || "";
+    var msg = $("#loginMsg");
+    if(!name || !phone || !user || !pass){ msg.textContent = "كمّل كل الخانات."; return; }
+    msg.style.color = "#8fa89a"; msg.textContent = "بعمل الحساب...";
+    store("action=signup&data=" + q_({user:user, pass:pass, name:name, phone:phone})).then(function(j){
+      if(!j || !j.ok){ msg.textContent = (j && j.msg) || "مش قادر أعمل الحساب، جرّب تاني."; return; }
+      msg.textContent = "";
+      var s = {token:j.token, clientId:j.clientId, name:j.name};
+      setSession(s); showPanel(s);
+    }).catch(function(){ msg.textContent = "مش قادر أوصل للسيرفر دلوقتي."; });
+  }
+
+  $("#tabLogin").addEventListener("click", function(){
+    $("#tabLogin").className = "btn btn-green btn-sm"; $("#tabSignup").className = "btn btn-ghost btn-sm";
+    $("#loginForm").style.display = "grid"; $("#signupForm").style.display = "none"; $("#loginMsg").textContent = "";
+  });
+  $("#tabSignup").addEventListener("click", function(){
+    $("#tabSignup").className = "btn btn-green btn-sm"; $("#tabLogin").className = "btn btn-ghost btn-sm";
+    $("#signupForm").style.display = "grid"; $("#loginForm").style.display = "none"; $("#loginMsg").textContent = "";
+  });
+  $("#logoutBtn").addEventListener("click", function(){ clearSession(); showAuth(); $("#loginMsg").textContent = ""; });
+  $("#loginBtn").addEventListener("click", doLogin);
+  $("#suBtn").addEventListener("click", doSignup);
+  $("#loginPass").addEventListener("keydown", function(e){ if(e.key === "Enter") doLogin(); });
+  $("#loginUser").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#loginPass").focus(); });
+
+  (function(){
+    var s = getSession();
+    if(s && s.token){ showPanel(s); }
+  })();
+
+  $("#codeBtn").addEventListener("click", function(){
+    var v = $("#codeInput").value.trim();
+    var msg = $("#codeMsg");
+    if(!v){ msg.textContent = "اكتب الكود الأول."; return; }
+    var data = b64d(v);
+    if(!data || !data.l){ msg.textContent = "الكود مش صح. راجع الكود اللي وصلك أو كلّمني على واتساب."; return; }
+    msg.textContent = "";
+    openDelivery(data, true);
+  });
+
+  /* auto-open from a personal link */
+  (function(){
+    var m = (location.hash||"").match(/[#&]d=([^&]+)/) || (location.search||"").match(/[?&]d=([^&]+)/);
+    if(m){
+      var data = b64d(decodeURIComponent(m[1]));
+      if(data && data.l){ setTimeout(function(){ openDelivery(data, true); }, 350); return; }
+    }
+    try{
+      var saved = localStorage.getItem(STORE_KEY);
+      if(saved){
+        var d = JSON.parse(saved);
+        if(d && d.l){
+          var bar = document.createElement("div");
+          bar.style.cssText = "margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+          bar.innerHTML = '<span style="font-size:13px;color:#8fa89a">عندك مشروع مستلم:</span>';
+          var btn = document.createElement("button");
+          btn.className = "btn btn-green btn-sm"; btn.type = "button"; btn.textContent = "افتح لينك مشروعي";
+          btn.addEventListener("click", function(){ openDelivery(d, false); });
+          bar.appendChild(btn);
+          $("#codeMsg").parentNode.appendChild(bar);
+        }
+      }
+    }catch(e){}
+  })();
+
+  /* ---------- protection ---------- */
+  document.addEventListener("contextmenu", function(e){
+    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    e.preventDefault();
+  });
+  document.addEventListener("keydown", function(e){
+    var k = (e.key||"").toLowerCase();
+    if(e.key === "F12") { e.preventDefault(); return; }
+    if((e.ctrlKey || e.metaKey) && (k === "u" || k === "s" || (e.shiftKey && (k === "i" || k === "j" || k === "c")))){
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+</body>
+</html>
